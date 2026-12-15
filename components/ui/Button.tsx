@@ -1,0 +1,24 @@
+
+type Variant = "primary" | "secondary";
+
+const variantClasses = {
+  primary: "px-md py-sm bg-accent hover:bg-accent-hover text-background cursor-pointer rounded-full uppercase duration-500 focus:outline-none",
+  secondary: "px-md py-sm bg-background text-foreground hover:text-background cursor-pointer border border-border hover:bg-foreground rounded-full uppercase duration-500 focus:outline-none",
+};
+
+
+type ButtonProps = {
+    type: "button" | "submit";
+    variant: Variant;
+    loading?: boolean;
+    children: React.ReactNode | string;
+    className?: string
+}
+
+export const Button = ({type, variant, loading, className, children}: ButtonProps) => {
+  return (
+    <button className={`${variantClasses[variant]} ${className ?? ""}`} type={type} disabled={loading}>
+      {children}
+    </button>
+  )
+}
