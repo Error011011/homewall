@@ -20,13 +20,13 @@ const Form = () => {
   const onSubmit: SubmitHandler<FormValues> = (data) => console.log(data)
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="p-xl flex flex-col items-center lg:items-start gap-md w-full max-w-[720px] border border-border">
+    <form onSubmit={handleSubmit(onSubmit)} className="p-xl flex flex-col items-center lg:items-start gap-xl lg:gap-lg w-full max-w-[720px] border border-border">
       <div className="flex flex-col gap-xs w-full">
         <label className="label" htmlFor="name">Имя</label>
         <input className="input" {...register("name")} id="name" placeholder="Имя" required />
       </div>
       <div className="flex flex-col gap-xs w-full">
-        <label className="label" htmlFor="phone">Phone</label>
+        <label className="label" htmlFor="phone">Телефон</label>
          <IMaskInput
           id='phone'
           mask="+7 (000) 000-00-00"
@@ -43,7 +43,7 @@ const Form = () => {
         <input className="input" {...register("email", {pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Неверный формат email",},})} id="email" placeholder="you@example.com" />
       </div>
       <div className="flex flex-col gap-xs w-full">
-        <label className="label" htmlFor="message">Message</label>
+        <label className="label" htmlFor="message">Про объект</label>
         <textarea className="input" {...register("message")} id="message" placeholder="Площадь, высота потолка, сроки" />
       </div>
       <p></p>

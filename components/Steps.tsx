@@ -30,7 +30,7 @@ const steps: Step[] = [
 
 const Steps = () => {
   return (
-    <section className="section">
+    <section className="section bg-secondary border-b border-border">
       <div className="container">
 
         <div className="mb-lg lg:mb-xl flex flex-col items-center xl:items-start gap-4 text-center xl:text-start">

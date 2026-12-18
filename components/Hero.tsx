@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Hero = () => {
   return (
-    <section className="">
+    <section className="border-b border-border">
       {/* <div className="container"> */}
         <div className="grid grid-rows-* grid-cols-1 gap-xl lg:grid-rows-1 lg:grid-cols-2 items-start lg:place-items-center">
           <div className="py-xl px-md flex flex-col gap-6 md:gap-8 lg:gap-10 text-center md:text-left">

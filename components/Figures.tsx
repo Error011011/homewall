@@ -31,7 +31,7 @@ const figures: Figure[] = [
 
 const Figures = () => {
   return (
-    <section className="section">
+    <section className="section border-b border-border">
       <div className="container">
         <div className="grid grid-rows-2 grid-cols-2 md:grid-rows-1 md:grid-cols-4">
           {figures.map((figure) => (

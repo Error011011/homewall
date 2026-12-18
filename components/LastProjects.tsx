@@ -1,9 +1,10 @@
 import Link from "next/link";
 import ProjectCard from "./ProjectCard";
+import { GoArrowUpRight } from "react-icons/go";
 
 const LastProjects = () => {
   return (
-    <section className="section">
+    <section className="section border-b border-border">
       <div className="container">
         <div className="mb-xl flex flex-col xl:flex-row items-center xl:justify-between xl:items-end">
 
@@ -12,8 +13,8 @@ const LastProjects = () => {
             <h2 className="h2 uppercase">Последние проекты</h2>
           </div>
 
-          <Link href="/projects" className="hidden xl:block">
-            Все проекты
+          <Link href="/projects" className="hidden xl:flex items-start gap-xs">
+            Все проекты  <GoArrowUpRight className="w-sm h-sm" />
           </Link>
 
         </div>

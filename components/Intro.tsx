@@ -1,5 +1,10 @@
 
-const qualities = [
+type Quality = {
+  title: string
+  description: string
+}
+
+const qualities: Quality[] = [
   {
     title: "Безопасность как расчёт",
     description: "Учитываем нагрузку на каждый узел",
@@ -16,7 +21,7 @@ const qualities = [
 
 const Intro = () => {
   return (
-    <section className="section">
+    <section className="section border-b border-border">
       <div className="container">
         <div className="grid grid-rows-* grid-cols-1 xl:grid-rows-1 xl:grid-cols-[1fr_2fr] place-items-center xl:place-items-baseline gap-10">
           <div className="flex flex-col items-center xl:items-start gap-md text-center xl:text-start">
