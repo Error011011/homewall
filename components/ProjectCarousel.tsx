@@ -1,18 +1,26 @@
 'use client'
 import { useState, useEffect } from 'react';
-import useEmblaCarousel from 'embla-carousel-react'
+import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react'
 import Image from 'next/image'
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import type { ProjectImage } from '@/api/ProjectService';
+
+interface ProjectCarouselProps {
+  images: ProjectImage[];
+  title?: string;
+}
+
+type EmblaApiType = NonNullable<UseEmblaCarouselType[1]>;
 
 
-const ProjectCarousel = () => {
+const ProjectCarousel = ({ images, title = 'Project Image' }: ProjectCarouselProps) => {
      const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false })
-     const [scrollSnaps, setScrollSnaps] = useState([])
+     const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
      const [selectedSnap, setSelectedSnap] = useState(0)
 
-    const scrollTo = (index) => emblaApi?.scrollTo(index)
-    const setupSnaps = (emblaApi) => setScrollSnaps(emblaApi.scrollSnapList())
-    const setActiveSnap = (emblaApi) =>
+    const scrollTo = (index: number) => emblaApi?.scrollTo(index)
+    const setupSnaps = (emblaApi: EmblaApiType) => setScrollSnaps(emblaApi.scrollSnapList())
+    const setActiveSnap = (emblaApi: EmblaApiType) =>
     setSelectedSnap(emblaApi.selectedScrollSnap())
 
      useEffect(() => {
@@ -33,9 +41,9 @@ const ProjectCarousel = () => {
     <div className="embla w-full">
       <div className="mb-lg embla__viewport" ref={emblaRef}>
         <div className="embla__container">
-          <div className="embla__slide aspect-square"><Image src={'/project-image.png'} alt='Project Image' fill={true}/></div>
-          <div className="embla__slide aspect-square"><Image src={'/project-image.png'} alt='Project Image' fill={true}/></div>
-          <div className="embla__slide aspect-square"><Image src={'/project-image.png'} alt='Project Image' fill={true}/></div>
+          {images.map((image, index) => {
+            return <div key={image.id || index} className="embla__slide aspect-square"><Image src={image.url} alt={`${title} — фото ${index + 1}`} fill={true}/></div>
+          })}
         </div>
       </div>
 
