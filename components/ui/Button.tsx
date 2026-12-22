@@ -13,11 +13,12 @@ type ButtonProps = {
     loading?: boolean;
     children: React.ReactNode | string;
     className?: string
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export const Button = ({type, variant, loading, className, children}: ButtonProps) => {
+export const Button = ({type, variant, loading, className, onClick, children}: ButtonProps) => {
   return (
-    <button className={`${variantClasses[variant]} ${className ?? ""}`} type={type} disabled={loading}>
+    <button onClick={onClick} className={`${variantClasses[variant]} ${className ?? ""}`} type={type} disabled={loading}>
       {children}
     </button>
   )

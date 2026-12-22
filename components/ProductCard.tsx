@@ -1,17 +1,30 @@
 import Image from "next/image"
 import Link from "next/link"
 
+type ProductCardProps = {
+  handle: string;
+  title: string;
+  imageUrl: string | null;
+  price: number | null;
 
-const ProductCard = () => {
+}
+
+const ProductCard = ({handle, title, imageUrl, price}: ProductCardProps) => {
   return (
-    <Link href={'/holds/id'} className="block">
+    <Link href={`/holds/${handle}`} className="block">
       <article className="pb-xl relative flex flex-col items-center justify-center gap-xl">
           <div className="relative w-full aspect-square overflow-hidden">
-            <Image src="/hold.png" alt="Project Image" fill={true} />
+            {imageUrl ? (
+              <Image src={imageUrl} alt={title || "Product Image"} fill className="object-cover" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-border text-text-secondary">
+                Нет изображения
+              </div>
+            )}
           </div>
           <div className="flex justify-between items-center w-full">
-            <h3 className="h3 uppercase line-clamp-2 min-h-[2lh]">Набор зацепов для скалолазания Fit</h3>
-            <span className="h3 text-accent">1440₽</span>
+            <h3 className="h3 uppercase line-clamp-2 min-h-[2lh]">{title}</h3>
+            <span className="h3 text-accent">{price}₽</span>
           </div>
       </article>
     </Link>

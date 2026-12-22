@@ -8,24 +8,8 @@ import OtherProjects from "@/components/OtherProjects";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 
-type ProjectSpec = {
-    label: string;
-    value: string
-}
-
-
-export const projectSpecs: ProjectSpec[] = [
-  { label: "Площадь", value: "18 м²" },
-  { label: "Высота", value: "4.2 м" },
-  { label: "Возраст", value: "7–12 лет" },
-  { label: "Зацепов", value: "84" },
-  { label: "Срок", value: "3 недели" },
-  { label: "Год", value: "2025" },
-];
 
 const ProjectItem = ({handle}:{handle: string}) => {
-
-    console.log(handle)
 
     const { data: project, isLoading, isError, error } = useQuery({
     queryKey: ["project", handle],
@@ -95,11 +79,11 @@ const ProjectItem = ({handle}:{handle: string}) => {
                         }
 
                         {
-                            project.attachments && (
+                            project.attachments.length > 0 && (
                                  <div className="pb-xl grid grid-cols-2 md:grid-cols-3 gap-xl lg:gap-lg w-full border-b border-border">
-                                    {projectSpecs.map((spec) => (
-                                        <div key={spec.label} className="flex flex-col items-center gap-sm">
-                                            <span className="font-mono uppercase text-muted-foreground text-[16px]">{spec.label}</span>
+                                    {project.attachments.map((spec) => (
+                                        <div key={spec.key} className="flex flex-col items-center gap-sm">
+                                            <span className="font-mono uppercase text-muted-foreground text-[16px]">{spec.key}</span>
                                             <h3 className="h3 uppercase">{spec.value}</h3>
                                             
                                         </div>
