@@ -1,6 +1,6 @@
 import Link from "next/link";
-import {contactLinks} from "./Footer";
-import type { contactLink } from "./Footer";
+import type { contactLink } from "@/data/content";
+import { contactLinks } from "@/data/content";
 import Form from "./Form";
 
 const CTA = () => {

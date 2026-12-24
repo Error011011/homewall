@@ -1,23 +1,5 @@
-
-type Quality = {
-  title: string
-  description: string
-}
-
-const qualities: Quality[] = [
-  {
-    title: "Безопасность как расчёт",
-    description: "Учитываем нагрузку на каждый узел",
-  },
-  {
-    title: "Рельеф как архитектура",
-    description: "Индивидуальное проектируем исходя из помещения",
-  },
-  {
-    title: "Своё производство",
-    description: "Собственные материалы и технологии",
-  }
-];
+import type { Quality } from "@/data/content";
+import { qualities } from "@/data/content";
 
 const Intro = () => {
   return (

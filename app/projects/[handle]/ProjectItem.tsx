@@ -7,7 +7,8 @@ import ProjectCarousel from "@/components/ProjectCarousel";
 import OtherProjects from "@/components/OtherProjects";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
-
+import { formatPrice } from "@/utils/priceHelper";
+import BackButton from "@/components/BackButton";
 
 const ProjectItem = ({handle}:{handle: string}) => {
 
@@ -43,17 +44,13 @@ const ProjectItem = ({handle}:{handle: string}) => {
     );
     }
 
-    const formattedPrice =
-    project.price !== null
-      ? `${new Intl.NumberFormat("ru-RU").format(project.price)} ₽`
-      : null;
-
     const materials = project.material ? project.material.split(',') : []
 
     return (
     <>
-        <section className="section">
+        <section className="relative section">
             <div className="container">
+                <BackButton/>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl">
                     <div className="mb-xl lg:mb-0">
                         <ProjectCarousel images={project.images}/>
@@ -94,7 +91,7 @@ const ProjectItem = ({handle}:{handle: string}) => {
 
                         <div className="flex items-center gap-xl ">
                             <p className="font-mono text-muted-foreground uppercase">Стоимость</p>
-                            <span className="text-accent">от <span className="text-3xl">{formattedPrice}</span></span>
+                            <span className="text-accent">от <span className="text-3xl">{formatPrice(project.price)}</span></span>
                         </div>
                     </div>
                 </div>

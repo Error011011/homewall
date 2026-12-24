@@ -1,16 +1,7 @@
 import Link from 'next/link';
 import { navLinks } from '@/data/content';
-
-export type contactLink = {
-  name: string;
-  href: string;
-};
-
-
-export const contactLinks : contactLink[] = [
-  { name: 'hello@thewall.studio', href: 'mailto:hello@thewall.studio' },
-  { name: '+00 000 000', href: 'tel:+000000000' },
-];
+import type { contactLink } from '@/data/content';
+import { contactLinks } from '@/data/content';
 
 const Footer = () => {
   return (

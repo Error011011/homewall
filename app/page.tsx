@@ -13,7 +13,7 @@ const Home = () => {
       <Figures />
       <Intro />
       <Steps />
-      <LastProjects />
+      {/* <LastProjects /> */}
       <CTA />
     </>
   );

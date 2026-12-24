@@ -1,33 +1,5 @@
+import { figures } from "@/data/content";
 
-
-type Figure = {
-  id: number;
-  title: string;
-  description: string;
-};
-
-const figures: Figure[] = [
-  {
-    id: 1,
-    title: '100+',
-    description: 'Объектов сдано'
-  },
-  {
-    id: 2,
-    title: '20+ лет',
-    description: 'Проектируем и строим'
-  },
-  {
-    id: 3,
-    title: '0+',
-    description: 'Для любого возраста'
-  },
-  {
-    id: 4,
-    title: '5 лет',
-    description: 'Гарантия на конструкцию'
-  }
-];
 
 const Figures = () => {
   return (

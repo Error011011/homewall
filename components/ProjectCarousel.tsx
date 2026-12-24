@@ -46,31 +46,34 @@ const ProjectCarousel = ({ images, title = 'Project Image' }: ProjectCarouselPro
           })}
         </div>
       </div>
+          {images.length > 1 && (
+              <div className="flex items-center gap-2 mt-md overflow-x-auto pb-1">
+                {images.map((image, index) => {
+                  const isSelected = index === selectedSnap;
 
-        <div className='flex justify-between'>
-            <div className='flex items-center gap-md'>
-                 <button className="embla__prev embla__button" onClick={scrollPrev}>
-                    <FaAngleLeft className='w-8 h-8' />
-                </button>
-                <button className="embla__next embla__button" onClick={scrollNext}>
-                    <FaAngleRight className='w-8 h-8' />
-                </button>
-            </div>
-             <div className="embla__dots flex items-center gap-2">
-                {scrollSnaps.map((_, index) => (
-                  <button
-                    className={'embla__dot'.concat(
-                      index === selectedSnap ? ' embla__dot--selected' : ''
-                    )}
-                    key={index}
-                    onClick={() => scrollTo(index)}
-                  >
-                    {/* Button content */}
-                  </button>
-                ))}
+                  return (
+                    <button
+                      key={image.id ?? index}
+                      type="button"
+                      onClick={() => scrollTo(index)}
+                      aria-label={`Показать фото ${index + 1}`}
+                      aria-current={isSelected ? "true" : undefined}
+                      className={`relative w-16 h-16 shrink-0 border overflow-hidden cursor-pointer transition-all ${
+                        isSelected
+                          ? "border-accent opacity-100"
+                          : "border-border opacity-50 hover:opacity-85"
+                      }`}
+                    >
+                      <img
+                        src={image.url}
+                        alt={`Миниатюра ${index + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
-        </div>
-     
+            )}  
     </div>
   )
 }

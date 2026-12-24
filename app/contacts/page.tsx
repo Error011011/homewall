@@ -1,19 +1,7 @@
 import Form from "@/components/Form";
 import Link from "next/link";
-import { contactLinks } from "@/components/Footer";
-import type { contactLink } from "@/components/Footer";
-
-type AttachmentType = {
-  id: string
-  text: string
-}
-
-export const attachments: AttachmentType[] = [
-  { id: "photo", text: "Фотографию стены или участка" },
-  { id: "dimensions", text: "Высоту потолка и ширину стены" },
-  { id: "age", text: "Возраст детей" },
-  { id: "deadline", text: "Желаемые сроки" },
-];
+import { contactLinks } from "@/data/content";
+import { attachments } from "@/data/content";
 
 const Contacts = () => {
   return (
@@ -27,7 +15,7 @@ const Contacts = () => {
                   <h2 className="h2 uppercase">Расскажите про объект</h2>
                   <p className="text-muted-foreground">Достаточно фото и примерных размеров. В течение двух дней мы свяжемся с вами.</p>
                   <ul className="flex flex-col gap-md">
-                    {contactLinks.map((link: contactLink) => (
+                    {contactLinks.map((link) => (
                       <li key={link.href}>
                         <Link href={link.href}>{link.name}</Link>
                       </li>

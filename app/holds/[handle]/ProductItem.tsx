@@ -8,6 +8,9 @@ import Link from "next/link";
 import Loader from "@/components/Loader";
 import { useState, useEffect } from "react";
 import { useCartStore } from "@/store/store";
+import { formatPrice } from "@/utils/priceHelper";
+import BackButton from "@/components/BackButton";
+import { toast } from "sonner";
 
 const ProductItem = ({handle}:{handle: string}) => {
   const [selectedColor, setSelectedColor] = useState<string>("");
@@ -45,19 +48,16 @@ const ProductItem = ({handle}:{handle: string}) => {
       return (
           <section className="section">
               <div className="container">
-                  <div className="flex justify-center items-center text-center">
+                  <div className="flex flex-col justify-center items-center gap-md text-center">
                   <p className="uppercase">Продукт не найден</p>
                   <Button type="button" variant="primary" className=""><Link href={'/holds'}>Вернуться в каталог</Link></Button>
-            </div>
+                  </div>
               </div>
           </section>
       );
       }
 
-      const formattedPrice =
-      product.price !== null
-        ? `${new Intl.NumberFormat("ru-RU").format(product.price)} ₽`
-        : null;
+      
 
       const selectedVariant =
         product.colors.length > 0
@@ -86,11 +86,13 @@ const ProductItem = ({handle}:{handle: string}) => {
         });
 
         setQuantity(1);
+        toast.success("Товар добавлен в корзину");
       }
     
   return (
-    <section className="section">
+    <section className="relative section">
             <div className="container">
+                <BackButton/>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl">
                     <div className="mb-xl lg:mb-0">
                         <ProjectCarousel images={product.images}/>
@@ -174,7 +176,7 @@ const ProductItem = ({handle}:{handle: string}) => {
 
                             </div>
 
-                            <span className="mb-md text-accent text-3xl">{formattedPrice}</span>
+                            <span className="mb-md text-accent text-3xl">{formatPrice(product.price)}</span>
 
                            {product?.specs && product.specs.length > 0 && (
                               <dl className="flex flex-col w-full">

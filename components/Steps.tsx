@@ -1,32 +1,4 @@
-
-type Step = {
-  number: number;
-  title: string;
-  description: string;
-};
-
-const steps: Step[] = [
-  {
-    number: 1,
-    title: "Замер и бриф",
-    description: "Смотрим помещение или участок, обсуждаем сценарий использования."
-  },
-  {
-    number: 2,
-    title: "Проект и 3D",
-    description: "Показываем рельеф в вашем интерьере, считаем нагрузки и фиксируем смету."
-  },
-  {
-    number: 3,
-    title: "Производство",
-    description: "Раскрой фанеры, шлифовка, окраска и сборка комплекта"
-  },
-  {
-    number: 4,
-    title: "Монтаж и сдача",
-    description: "Собираем на месте, убираем за собой и передаём инструкцию по уходу."
-  }
-];
+import { steps } from "@/data/content";
 
 const Steps = () => {
   return (
