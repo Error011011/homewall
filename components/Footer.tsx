@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { navLinks } from '@/data/content';
-import type { contactLink } from '@/data/content';
 import { contactLinks } from '@/data/content';
 
 const Footer = () => {

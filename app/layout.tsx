@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ru"
       className={`h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -60,6 +60,3 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
-
-
-// className={`${geistSans.variable} ${geistMono.variable}

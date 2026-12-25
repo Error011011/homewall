@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* sticky header footer */
-
 :root {
 
   --section-padding-y: clamp(3rem, 6vw, 6rem);

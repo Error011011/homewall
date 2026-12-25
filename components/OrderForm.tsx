@@ -7,14 +7,19 @@ import { IMaskInput } from "react-imask";
 import { Button } from "./ui/Button";
 import { createOrder } from "@/api/OrderService";
 import { useCartStore } from "@/store/store";
+import { ShippingSelector } from "./ShippingSelector";
+
 
 type OrderFormValues = {
   name: string;
   phone: string;
   email: string;
+  shipping_option_id: string;
+  address: string;
   comment: string;
   files?: File[];
 };
+
 
 
 const OrderForm = () => {
@@ -59,15 +64,20 @@ const OrderForm = () => {
 
     try {
       await createOrder({
-        customer: {
-          name: data.name.trim(),
-          phone: data.phone,
-          email: data.email.trim(),
-        },
-        customer_note: data.comment,
-        files: data.files,
-        items,
-      });
+          customer: {
+            name: data.name.trim(),
+            phone: data.phone,
+            email: data.email.trim(),
+          },
+          shipping_option_id: data.shipping_option_id || undefined,
+          shipping_address: data.address?.trim()
+            ? { address_1: data.address.trim() }
+            : undefined,
+          customer_note: data.comment,
+          files: data.files,
+          items,
+        });
+
 
       clearCart();
       reset();
@@ -150,6 +160,13 @@ const OrderForm = () => {
           <span className="text-xs text-accent">{errors.email.message}</span>
         )}
       </div>
+      <ShippingSelector
+        selectedId={watch("shipping_option_id")}
+        register={register}
+        setValue={setValue}
+        errors={errors}
+      />
+
 
       <div className="flex flex-col gap-xs w-full">
         <label className="label" htmlFor="comment">Комментарий</label>

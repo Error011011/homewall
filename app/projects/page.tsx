@@ -4,6 +4,7 @@ import { getAllProjects } from "@/api/ProjectService";
 import ProjectCard from "@/components/ProjectCard";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "@/components/Loader";
+import { TextReveal } from "@/components/animation/TextReveal";
 
 const Projects = () => {
 
@@ -20,8 +21,8 @@ const Projects = () => {
         <div className="container">
           <div className="py-xl px-md flex flex-col gap-6 md:gap-8 lg:gap-10 text-center md:text-left">
             <span className="h6">Наши проекты</span>
-            <h1 className="h1 uppercase">Проекты, которые уже работают</h1>
-            <p>Каждый объект — отдельная задача, где важны органичность, функциональность и безопасность использования</p>
+              <h1 className="h1 uppercase">Проекты, которые уже работают</h1>
+              <p>Каждый объект — отдельная задача, где важны органичность, функциональность и безопасность использования</p>
           </div>
 
           <div className="px-xl flex justify-center items-center text-center">

@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { IoIosClose } from "react-icons/io";
 import Link from "next/link";
 import { navLinks } from "@/data/content";
-import type { navLink } from "@/data/content";
+
 
 
 
@@ -44,7 +44,7 @@ const MobileNav = ({isOpen, onToggle, onClose}: MobileMenuProps) => {
             </div>
 
             <nav className="flex flex-col items-center gap-10 uppercase">
-                {navLinks.map((link: navLink ) => {
+                {navLinks.map((link) => {
                     return <Link key={link.name} onClick={onClose} href={link.href}>{link.name}</Link>
                 })}
             </nav>
